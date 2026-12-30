@@ -9,11 +9,26 @@ import {studioHome,dataDirectory,studioPort} from '../lib/config.mjs';
 import {executeSecurity,writeSecretBatch} from '../lib/secret-store.mjs';
 import {makeServer} from '../server.mjs';
 import {requireSubscription} from '../lib/diagnostics.mjs';
+import {commandForCodexPath,subscriptionEnvironment} from '../lib/codex-command.mjs';
 
 const execFileAsync=promisify(execFile);
 const temporary=()=>fs.mkdtempSync(path.join(os.tmpdir(),'thread-distribution-'));
 const service='thread-content-studio.threads-token';
 const args=(operation,account,value)=>[operation,'-s',service,'-a',account,...(value===undefined?[]:['-w',value])];
+
+test('subscription child processes cannot inherit API-key overrides from the shell',()=>{
+  const source={PATH:'test-path',CODEX_API_KEY:'test-secret-1',OPENAI_API_KEY:'test-secret-2',CODEX_HOME:'profile'};
+  assert.deepEqual(subscriptionEnvironment(source),{PATH:'test-path',CODEX_HOME:'profile'});
+  assert.equal(source.CODEX_API_KEY,'test-secret-1');
+});
+
+test('Windows Codex npm shim runs its JS entry without passing through a shell',()=>{
+  const shim='C:\\Users\\Test User\\AppData\\Roaming\\npm\\codex.cmd';
+  const entry='C:\\Users\\Test User\\AppData\\Roaming\\npm\\node_modules\\@openai\\codex\\bin\\codex.js';
+  const command=commandForCodexPath(shim,{platform:'win32',node:'node-test',exists:file=>file===entry});
+  assert.deepEqual(command,{file:'node-test',prefix:[entry]});
+  assert.throws(()=>commandForCodexPath(shim,{platform:'win32',exists:()=>false}));
+});
 
 test('AI refuses API-key login instead of unexpectedly charging API usage',()=>{
   assert.doesNotThrow(()=>requireSubscription({codexInstalled:true,signedIn:true,authMethod:'chatgpt'}));

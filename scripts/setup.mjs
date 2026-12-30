@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {diagnostics,requireSubscription} from '../lib/diagnostics.mjs';
 import {dataDirectory} from '../lib/config.mjs';
+import {codexCommand,subscriptionEnvironment} from '../lib/codex-command.mjs';
 import {run,npmCommand,root} from './common.mjs';
 
 try{
@@ -13,7 +14,8 @@ try{
   if(!status.codexInstalled)throw new Error('Chưa có Codex CLI. Chạy npm install -g @openai/codex rồi npm run setup.');
   if(!status.signedIn){
     if(!process.stdin.isTTY)throw new Error('Chạy codex login trong Terminal, chọn ChatGPT, rồi chạy lại npm run setup.');
-    await run(process.env.CODEX_BIN||'codex',['login']);
+    const command=await codexCommand();
+    await run(command.file,[...command.prefix,'login'],{env:subscriptionEnvironment()});
     if(!(await diagnostics()).signedIn)throw new Error('Chưa xác nhận được đăng nhập Codex. Chạy npm run doctor.');
   }
   requireSubscription(await diagnostics());

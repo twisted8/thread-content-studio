@@ -2,7 +2,7 @@
 
 Validated locally on macOS with Node.js 22.22.3 and Codex CLI 0.174.0.
 
-- JavaScript syntax validation and 122 unit/API tests: passed.
+- JavaScript syntax validation and 124 unit/API tests: passed.
 - Seven isolated browser suites: writing/editor, Production Log scrolling, sample guide, strategy, approved style learning, results/history, and publishing recovery: passed.
 - Browser checks include clipboard/TXT export, revision conflicts, undo/restore, responsive widths 320–1440, upload/cancel/reorder, partial/uncertain publishing reconciliation, token-free responses and JS errors.
 - Real Codex using ChatGPT sign-in: angle → continuous draft → split into four posts, saved as three versions, passed in a temporary empty store. No Threads call was made.
