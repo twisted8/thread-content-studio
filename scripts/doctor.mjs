@@ -1,0 +1,10 @@
+import {diagnostics} from '../lib/diagnostics.mjs';
+const status=await diagnostics();
+console.log('Thread Content Studio — kiểm tra môi trường');
+console.log('Node.js: '+status.node+(status.nodeSupported?' ✓':' — cần Node.js 22+'));
+console.log('Codex CLI: '+(status.codexInstalled?status.codexVersion:'chưa cài; chạy npm install -g @openai/codex'));
+console.log('Đăng nhập: '+(status.signedIn?status.authMethod:'chưa đăng nhập; chạy codex login'));
+if(status.authMethod==='apiKey')console.log('Đang dùng API key. Để dùng subscription: codex logout, rồi codex login và chọn ChatGPT.');
+console.log('Dữ liệu: '+status.dataDirectory);
+console.log('Giao diện: http://localhost:'+status.port);
+if(!status.nodeSupported||!status.codexInstalled||!status.signedIn||status.authMethod!=='chatgpt')process.exitCode=1;

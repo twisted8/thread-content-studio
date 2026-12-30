@@ -1,0 +1,29 @@
+{
+  "name": "thread-content-studio",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tailwindcss -i public/base.css -o public/styles.css --minify",
+    "start": "node server.mjs",
+    "dev": "npm run build && node server.mjs",
+    "test": "node scripts/check-syntax.mjs && node --test tests/*.test.mjs",
+    "setup": "node scripts/setup.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "open": "node scripts/start.mjs --open",
+    "stop": "node scripts/stop.mjs",
+    "configure": "node scripts/configure.mjs",
+    "backup": "node scripts/backup.mjs",
+    "update": "node scripts/update.mjs",
+    "test:browser": "node scripts/test-browser.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.61.0",
+    "tailwindcss": "3.4.14"
+  },
+  "description": "Local Threads writing studio powered by your own Codex sign-in",
+  "license": "UNLICENSED"
+}
