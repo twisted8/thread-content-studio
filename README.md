@@ -39,7 +39,7 @@ npm run setup
 npm run open
 ```
 
-Repo private cần được chủ repo cấp quyền và đăng nhập GitHub trước khi clone. Hoặc tải và giải nén ZIP của Release, mở Terminal trong thư mục đã giải nén rồi chạy hai lệnh npm cuối.
+Repo public: ai cũng có thể clone hoặc tải ZIP, không cần được mời. Nếu tải ZIP từ Releases, giải nén, mở Terminal trong thư mục đó rồi chạy hai lệnh npm cuối.
 
 Giao diện mặc định: **http://localhost:4188**. Lần đầu `setup` cài dependency, build giao diện và kiểm tra đăng nhập. Các lần sau chỉ cần `npm run open`.
 
@@ -129,4 +129,4 @@ npm run test:browser
 
 Unit/API tests và browser tests dùng AI, Threads và Cloudinary giả lập. Không cần tài khoản hoặc secret trong GitHub Actions; không đăng bài thật. Mỗi browser suite có kho thử và cổng riêng, không ghi vào kho thật.
 
-Xem [changelog](CHANGELOG.md), [bảo mật](SECURITY.md) và [thành phần bên thứ ba](THIRD_PARTY_NOTICES.md). Chưa cấp giấy phép mã nguồn mở cho code ứng dụng; repo private dành cho người được chủ repo cấp quyền sử dụng.
+Xem [changelog](CHANGELOG.md), [bảo mật](SECURITY.md) và [thành phần bên thứ ba](THIRD_PARTY_NOTICES.md). Repo được công khai để tải và cài đặt. Code ứng dụng hiện chưa được cấp giấy phép mã nguồn mở.

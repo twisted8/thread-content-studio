@@ -1,6 +1,6 @@
 # Third-party components
 
-Application source is currently UNLICENSED (all rights reserved by its owner); access to this private repository does not grant an open-source redistribution license. No author content or production data is bundled.
+Application source is currently UNLICENSED (all rights reserved by its owner); public visibility does not grant an open-source redistribution license. No author content or production data is bundled.
 
 Dependencies retain their own licenses; see `package-lock.json` and each installed package's LICENSE:
 
